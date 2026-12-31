@@ -1,0 +1,34 @@
+{
+  "layoutType": "directed-cycle",
+  "rowCount": 14,
+  "nodes": [
+    {"id": "待付款"},
+    {"id": "支付中"},
+    {"id": "已取消"},
+    {"id": "支付失败"},
+    {"id": "待发货"},
+    {"id": "已发货"},
+    {"id": "退款中"},
+    {"id": "已签收"},
+    {"id": "已完成"},
+    {"id": "申请退货"},
+    {"id": "退货中"},
+    {"id": "已退款"}
+  ],
+  "edges": [
+    {"sourceNodeId": "待付款", "targetNodeId": "支付中"},
+    {"sourceNodeId": "待付款", "targetNodeId": "已取消"},
+    {"sourceNodeId": "支付中", "targetNodeId": "支付失败"},
+    {"sourceNodeId": "支付中", "targetNodeId": "待发货"},
+    {"sourceNodeId": "支付失败", "targetNodeId": "待付款"},
+    {"sourceNodeId": "待发货", "targetNodeId": "已发货"},
+    {"sourceNodeId": "待发货", "targetNodeId": "退款中"},
+    {"sourceNodeId": "已发货", "targetNodeId": "已签收"},
+    {"sourceNodeId": "已签收", "targetNodeId": "已完成"},
+    {"sourceNodeId": "已签收", "targetNodeId": "申请退货"},
+    {"sourceNodeId": "申请退货", "targetNodeId": "退货中"},
+    {"sourceNodeId": "申请退货", "targetNodeId": "已签收"},
+    {"sourceNodeId": "退货中", "targetNodeId": "退款中"},
+    {"sourceNodeId": "退款中", "targetNodeId": "已退款"}
+  ]
+}

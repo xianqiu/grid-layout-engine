@@ -1,0 +1,94 @@
+#!/bin/sh
+set -eu
+
+usage() {
+  printf '%s\n' 'Usage: ./dev <command> [args...]' '' \
+    '  preview       Open the layout preview' \
+    '  test [-race]  Run Go and preview tests' \
+    '  coverage      Report cross-package Go coverage' \
+    '  bench         Run Go benchmarks with allocation metrics' \
+    '  fuzz          Fuzz JSON decoding for 10 seconds' \
+    '  e2e           Run preview in Chrome (requires playwright-core)' \
+    '  lint          Run golangci-lint'
+}
+
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+cd "$root"
+case ${1-} in
+  ''|-h|--help)
+    usage
+    exit 0
+    ;;
+  preview)
+    shift
+    case ${1-} in
+      -h|--help)
+        printf '%s\n' 'Usage: ./dev preview [fixture.json]' '' \
+          'Relative fixture paths are resolved from the repository root.' \
+          'PORT sets the listening port (default: 8018).'
+        exit 0
+        ;;
+    esac
+    if [ "$#" -gt 1 ]; then
+      echo "Usage: ./dev preview [fixture.json]" >&2
+      exit 2
+    fi
+    mkdir -p bin
+    go build -o bin/grid ./cmd/grid
+    exec node tools/preview/server/serve.mjs "$root/bin/grid" "$@"
+    ;;
+  test)
+    shift
+    if [ "$#" -gt 1 ] || { [ "$#" -eq 1 ] && [ "$1" != -race ]; }; then
+      echo "Usage: ./dev test [-race]" >&2
+      exit 2
+    fi
+    go test "$@" ./...
+    for module in tools/preview/*/*.mjs; do
+      node --check "$module"
+    done
+    exec node --test tools/preview/*/*.test.mjs
+    ;;
+  coverage|bench|fuzz|e2e|lint)
+    if [ "$#" -ne 1 ]; then
+      printf 'Usage: ./dev %s\n' "$1" >&2
+      exit 2
+    fi
+    ;;
+  *)
+    printf 'Unknown command: %s\n\n' "$1" >&2
+    usage >&2
+    exit 2
+    ;;
+esac
+
+case $1 in
+  coverage)
+    dir=$(mktemp -d)
+    trap 'rm -f "$dir/coverage.out"; rmdir "$dir"' EXIT
+    go test -count=1 -coverpkg=./... -coverprofile="$dir/coverage.out" ./...
+    go tool cover -func="$dir/coverage.out"
+    ;;
+  bench)
+    exec go test -run='^$' -bench=. -benchmem ./...
+    ;;
+  fuzz)
+    exec go test -run='^$' -fuzz='^FuzzRead$' -fuzztime=10s ./internal/protocol
+    ;;
+  e2e)
+    if ! node -e 'require.resolve("playwright-core", { paths: ["./tools/preview"] })' 2>/dev/null; then
+      echo "Install Chrome and run npm install --prefix tools/preview --no-save --package-lock=false playwright-core@1.62.1" >&2
+      exit 1
+    fi
+    exec node --test tools/preview/web/app.e2e.mjs
+    ;;
+  lint)
+    version=2.15.0
+    linter="$root/bin/golangci-lint-$version"
+    if [ ! -x "$linter" ]; then
+      GOBIN="$root/bin" go install "github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v$version"
+      mv "$root/bin/golangci-lint" "$linter"
+    fi
+    exec "$linter" run ./...
+    ;;
+esac

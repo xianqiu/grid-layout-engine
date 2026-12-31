@@ -1,0 +1,36 @@
+{
+  "layoutType": "undirected",
+  "rowCount": 14,
+  "nodes": [
+    {"id": "北站"},
+    {"id": "大学城"},
+    {"id": "体育馆"},
+    {"id": "博物馆"},
+    {"id": "西站"},
+    {"id": "东站"},
+    {"id": "中央广场"},
+    {"id": "公园"},
+    {"id": "码头"},
+    {"id": "会展中心"},
+    {"id": "南站"},
+    {"id": "机场"}
+  ],
+  "edges": [
+    {"sourceNodeId": "北站", "targetNodeId": "大学城"},
+    {"sourceNodeId": "北站", "targetNodeId": "体育馆"},
+    {"sourceNodeId": "大学城", "targetNodeId": "博物馆"},
+    {"sourceNodeId": "大学城", "targetNodeId": "西站"},
+    {"sourceNodeId": "体育馆", "targetNodeId": "东站"},
+    {"sourceNodeId": "体育馆", "targetNodeId": "中央广场"},
+    {"sourceNodeId": "西站", "targetNodeId": "公园"},
+    {"sourceNodeId": "博物馆", "targetNodeId": "中央广场"},
+    {"sourceNodeId": "博物馆", "targetNodeId": "公园"},
+    {"sourceNodeId": "中央广场", "targetNodeId": "东站"},
+    {"sourceNodeId": "中央广场", "targetNodeId": "码头"},
+    {"sourceNodeId": "东站", "targetNodeId": "会展中心"},
+    {"sourceNodeId": "公园", "targetNodeId": "南站"},
+    {"sourceNodeId": "码头", "targetNodeId": "南站"},
+    {"sourceNodeId": "码头", "targetNodeId": "会展中心"},
+    {"sourceNodeId": "会展中心", "targetNodeId": "机场"}
+  ]
+}

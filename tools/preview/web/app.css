@@ -1,0 +1,182 @@
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  background: #fff;
+  color: #111;
+}
+
+header {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, max-content) minmax(max-content, 1fr);
+  min-height: 116px;
+  align-items: center;
+  align-content: center;
+  gap: 16px;
+  padding-inline: 12px;
+}
+
+#example-heading {
+  grid-area: 1 / 2;
+  display: flex;
+  justify-self: center;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+}
+
+#example {
+  min-width: 0;
+  margin-inline-end: 8px;
+  border: 0;
+  background: transparent;
+  height: 34px;
+  cursor: pointer;
+  padding-inline: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 400 13px/1.25 ui-monospace, monospace;
+  text-align: center;
+}
+
+#open-file {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  padding: 0;
+  height: 34px;
+  border: 0;
+  border-inline-end: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+#test-file {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+#open-file:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+#column-position {
+  grid-area: 1 / 1;
+  justify-self: start;
+  white-space: nowrap;
+  padding: 8px 12px;
+  border: 1px solid #111;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: 13px/1.25 ui-monospace, monospace;
+}
+
+#column-position:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#dependency-graph {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding-block: 4px;
+}
+
+#dependency-graph .grid-layout {
+  min-width: 100%;
+}
+
+#dependency-graph::-webkit-scrollbar {
+  display: none;
+}
+
+#dependency-graph:focus-visible {
+  outline: 1px solid #111;
+  outline-offset: -1px;
+}
+
+#layout-form {
+  grid-area: 1 / 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline-start: 10px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font: 13px system-ui, sans-serif;
+}
+
+#rows {
+  width: 5ch;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+#layout-form label {
+  display: grid;
+  place-items: center;
+}
+
+#layout-form button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-inline-start: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+#layout-form button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+#layout-status {
+  grid-column: 1 / -1;
+  font: 13px system-ui, sans-serif;
+}
+
+#layout-status:empty {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  header {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  #example-heading {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+
+  #layout-form {
+    grid-area: 1 / 2;
+  }
+}

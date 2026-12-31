@@ -1,0 +1,17 @@
+.grid-layout { display: block; background: #fff; }
+.grid-lined {
+  background-image: linear-gradient(to right, #e8e8e8 1px, transparent 1px),
+                    linear-gradient(to bottom, #e8e8e8 1px, transparent 1px);
+  background-size: var(--grid-cell) var(--grid-cell);
+}
+.grid-segment { stroke: #252525; stroke-width: 1.25; }
+.grid-junction { fill: #252525; }
+.grid-port { fill: #fff; stroke: #111; stroke-width: 1.5; }
+.grid-node-shape { fill: #111; }
+.grid-node-label {
+  fill: #fff;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+a:hover .grid-node-shape, a:focus-visible .grid-node-shape { fill: #333; }

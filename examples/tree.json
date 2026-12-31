@@ -1,0 +1,43 @@
+{
+  "layoutType": "tree",
+  "rowCount": 14,
+  "nodes": [
+    {"id": "website"},
+    {"id": "src"},
+    {"id": "public"},
+    {"id": "docs"},
+    {"id": "README.md"},
+    {"id": "pages"},
+    {"id": "components"},
+    {"id": "styles"},
+    {"id": "home.js"},
+    {"id": "about.js"},
+    {"id": "header.js"},
+    {"id": "footer.js"},
+    {"id": "main.css"},
+    {"id": "images"},
+    {"id": "favicon.ico"},
+    {"id": "logo.svg"},
+    {"id": "banner.png"},
+    {"id": "guide.md"}
+  ],
+  "edges": [
+    {"sourceNodeId": "website", "targetNodeId": "src"},
+    {"sourceNodeId": "website", "targetNodeId": "public"},
+    {"sourceNodeId": "website", "targetNodeId": "docs"},
+    {"sourceNodeId": "website", "targetNodeId": "README.md"},
+    {"sourceNodeId": "src", "targetNodeId": "pages"},
+    {"sourceNodeId": "src", "targetNodeId": "components"},
+    {"sourceNodeId": "src", "targetNodeId": "styles"},
+    {"sourceNodeId": "pages", "targetNodeId": "home.js"},
+    {"sourceNodeId": "pages", "targetNodeId": "about.js"},
+    {"sourceNodeId": "components", "targetNodeId": "header.js"},
+    {"sourceNodeId": "components", "targetNodeId": "footer.js"},
+    {"sourceNodeId": "styles", "targetNodeId": "main.css"},
+    {"sourceNodeId": "public", "targetNodeId": "images"},
+    {"sourceNodeId": "public", "targetNodeId": "favicon.ico"},
+    {"sourceNodeId": "images", "targetNodeId": "logo.svg"},
+    {"sourceNodeId": "images", "targetNodeId": "banner.png"},
+    {"sourceNodeId": "docs", "targetNodeId": "guide.md"}
+  ]
+}
