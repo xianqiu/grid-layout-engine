@@ -3,6 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
 
 permissions:
   contents: read
@@ -15,6 +16,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
@@ -26,3 +28,49 @@ jobs:
       - run: ./dev lint
       - run: npm install --prefix tools/preview --no-save --package-lock=false --ignore-scripts playwright-core@1.62.1
       - run: ./dev e2e
+      - name: Build and smoke-test release archives
+        env:
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.0.0' }}
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            git merge-base --is-ancestor HEAD origin/main
+          fi
+          ./dev package "$TAG"
+          tar -xzf "bin/release/grid-$TAG-linux-amd64.tar.gz" -C "$RUNNER_TEMP" grid
+          test "$("$RUNNER_TEMP/grid" --version)" = "grid $TAG"
+          "$RUNNER_TEMP/grid" layout < examples/dag.json | jq -e '.layout.nodes | length > 0'
+      - uses: actions/upload-artifact@v7
+        if: github.ref_type == 'tag'
+        with:
+          name: grid-cli
+          path: bin/release/*.tar.gz
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: grid-cli
+      - name: Publish verified CLI archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          test "$(gh api "repos/$GH_REPO/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
+          files=("grid-$TAG-darwin-arm64.tar.gz" "grid-$TAG-linux-amd64.tar.gz")
+          {
+            echo 'Extract the archive for your platform and run `./grid --version` or `./grid layout < input.json`.'
+            echo
+            echo '### SHA-256'
+            echo '```'
+            sha256sum "${files[@]}"
+            echo '```'
+          } > notes.md
+          gh release create "$TAG" --verify-tag --title "grid $TAG" --notes-file notes.md "${files[@]}"
