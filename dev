@@ -9,6 +9,7 @@ usage() {
     '  bench         Run Go benchmarks with allocation metrics' \
     '  fuzz          Fuzz JSON decoding for 10 seconds' \
     '  e2e           Run preview in Chrome (requires playwright-core)' \
+    '  package TAG   Build CLI archives in bin/release without publishing' \
     '  lint          Run golangci-lint'
 }
 
@@ -36,6 +37,10 @@ case ${1-} in
     mkdir -p bin
     go build -o bin/grid ./cmd/grid
     exec node tools/preview/server/serve.mjs "$root/bin/grid" "$@"
+    ;;
+  package)
+    shift
+    exec sh tools/release/package.sh "$@"
     ;;
   test)
     shift
